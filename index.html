@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#121116" />
+  <meta name="description" content="Open Fortress — Unofficial Community Archive, Downloads & Original Team Credits." />
+  <title>OPEN FORTRESS — Community Archive</title>
+
+  <!-- Opcional: adicione seu favicon em assets/icons/favicon.png e descomente a linha abaixo -->
+  <!-- <link rel="icon" type="image/png" href="assets/icons/favicon.png" /> -->
+
+  <!-- Tipografia condensada e técnica (fallback seguro para sistemas offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       FUNDO ANIMADO EM VÍDEO (LOCAL)
+       Coloque seu arquivo de vídeo em: assets/background.mp4
+       ===================================================================== -->
+  <div class="video-backdrop" aria-hidden="true">
+    <video
+      id="bg-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+    >
+      <source src="assets/background.mp4" type="video/mp4" />
+    </video>
+    <!-- Camada escura, grade industrial e vinheta para legibilidade -->
+    <div class="video-overlay"></div>
+    <div class="industrial-grid"></div>
+  </div>
+
+  <!-- =====================================================================
+       CABEÇALHO & MENU PRINCIPAL (EXATAMENTE 3 OPÇÕES)
+       ===================================================================== -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#home" class="brand-badge" data-nav-target="home" aria-label="Open Fortress Home">
+        <span class="brand-code">OF // ARCHIVE</span>
+        <span class="brand-title">OPEN FORTRESS</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="toggle-bar"></span>
+        <span class="toggle-bar"></span>
+        <span class="toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Main Navigation">
+        <a href="#home" class="nav-block active" data-nav-target="home">
+          <span class="nav-index">01</span>
+          <span class="nav-label">HOME</span>
+        </a>
+        <a href="#new-download" class="nav-block" data-nav-target="new-download">
+          <span class="nav-index">02</span>
+          <span class="nav-label">NEW DOWNLOAD</span>
+        </a>
+        <a href="#original-credits" class="nav-block" data-nav-target="original-credits">
+          <span class="nav-index">03</span>
+          <span class="nav-label">ORIGINAL CREDITS</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ===================================================================
+         SEÇÃO 1: HOME
+         =================================================================== -->
+    <section id="home" class="page-section hero-section is-active" aria-labelledby="hero-heading">
+      <div class="container hero-container">
+        <div class="facility-tag reveal-item">
+          <span class="pulse-led"></span>
+          <span>SECTOR 01 // COMMUNITY PRESERVATION TERMINAL</span>
+        </div>
+
+        <!-- ESPAÇO RESERVADO PARA A LOGO OFICIAL (assets/logo.png)
+             Quando adicionar assets/logo.png, a imagem aparecerá automaticamente
+             e o quadro reservado será ocultado via script.js -->
+        <div class="logo-stage reveal-item">
+          <img
+            id="official-logo"
+            src="assets/logo.png"
+            alt="Open Fortress Logo"
+            class="hero-logo-img is-hidden"
+          />
+          <div id="logo-placeholder" class="logo-placeholder-box" role="img" aria-label="Logo placeholder for assets/logo.png">
+            <span class="placeholder-corner tl"></span>
+            <span class="placeholder-corner tr"></span>
+            <span class="placeholder-corner bl"></span>
+            <span class="placeholder-corner br"></span>
+            <span class="placeholder-code">[ RESERVED SLOT: assets/logo.png ]</span>
+            <span class="placeholder-sub">ADD LOGO FILE TO DISPLAY EMBLEM</span>
+          </div>
+        </div>
+
+        <h1 id="hero-heading" class="hero-title reveal-item">OPEN FORTRESS</h1>
+
+        <p class="hero-subtitle reveal-item">
+          A community-maintained preservation archive dedicated to hosting accessible build mirrors
+          and honoring the original creators, developers, and artists behind Open Fortress.
+        </p>
+
+        <div class="hero-actions reveal-item">
+          <a href="#new-download" class="btn-industrial btn-primary-cta" data-nav-target="new-download">
+            <span class="btn-tag">ARCHIVE ACCESS</span>
+            <span class="btn-main-text">NEW DOWNLOAD</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="hero-disclaimer reveal-item" role="note">
+          <strong>UNOFFICIAL COMMUNITY ARCHIVE:</strong> This website is an independent fan-maintained
+          resource and is not affiliated with, endorsed by, or administered by the original Open Fortress team.
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SEÇÃO 2: NEW DOWNLOAD
+         =================================================================== -->
+    <section id="new-download" class="page-section download-section" aria-labelledby="download-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">SECTOR 02 // BUILD REPOSITORY</div>
+          <h2 id="download-heading" class="section-title">NEW DOWNLOAD</h2>
+          <p class="section-lead">
+            Community mirror distribution package. Verify file integrity and review setup instructions prior to installation.
+          </p>
+        </div>
+
+        <!-- PAINEL PRINCIPAL DE DOWNLOAD (CONFIGURÁVEL VIA script.js OU DIRETAMENTE AQUI) -->
+        <div class="industrial-panel download-card">
+          <div class="panel-header-bar">
+            <span class="panel-id">PKG // ARCHIVE-01</span>
+            <span class="panel-status" id="download-status-badge">AWAITING ARCHIVE LINK</span>
+          </div>
+
+          <div class="download-grid">
+            <div class="download-main-info">
+              <h3 class="package-name" id="pkg-title">OPEN FORTRESS — COMMUNITY ARCHIVE PACKAGE</h3>
+              <p class="package-description" id="pkg-description">
+                Standalone community-hosted archive package prepared for preservation and local installation.
+                Package link, version tag, and checksum details will be updated by the archive maintainer.
+              </p>
+
+              <!-- ===========================================================
+                   BOTÃO DE DOWNLOAD
+                   Para ativar o download, edite DOWNLOAD_CONFIG no arquivo script.js
+                   ou substitua href="#" pelo link direto e remova a classe "is-disabled".
+                   =========================================================== -->
+              <div class="download-cta-wrap">
+                <a
+                  id="download-btn"
+                  href="#"
+                  class="btn-industrial btn-download is-disabled"
+                  aria-disabled="true"
+                  tabindex="-1"
+                >
+                  <span class="btn-tag" id="download-btn-sub">LINK PENDING</span>
+                  <span class="btn-main-text" id="download-btn-label">DOWNLOAD ARCHIVE</span>
+                  <span class="btn-arrow">↓</span>
+                </a>
+                <span class="download-hint" id="download-hint">
+                  * Download URL has not been configured yet. Edit <code>DOWNLOAD_CONFIG</code> in <code>script.js</code>.
+                </span>
+              </div>
+            </div>
+
+            <!-- METADADOS RESERVADOS PARA EDIÇÃO FUTURA -->
+            <aside class="specs-box" aria-label="Package specifications">
+              <h4 class="specs-heading">PACKAGE SPECIFICATIONS</h4>
+              <ul class="specs-list">
+                <li>
+                  <span class="spec-label">VERSION</span>
+                  <span class="spec-value" id="spec-version">[TBD — Edit in script.js]</span>
+                </li>
+                <li>
+                  <span class="spec-label">FILE SIZE</span>
+                  <span class="spec-value" id="spec-size">[TBD — Edit in script.js]</span>
+                </li>
+                <li>
+                  <span class="spec-label">PLATFORM</span>
+                  <span class="spec-value" id="spec-platform">[TBD — Edit in script.js]</span>
+                </li>
+                <li>
+                  <span class="spec-label">LAST UPDATED</span>
+                  <span class="spec-value" id="spec-updated">[TBD — Edit in script.js]</span>
+                </li>
+                <li>
+                  <span class="spec-label">DISTRIBUTION</span>
+                  <span class="spec-value">Unofficial Community Mirror</span>
+                </li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+
+        <!-- INSTRUÇÕES DE INSTALAÇÃO & AVISOS -->
+        <div class="info-columns">
+          <div class="industrial-panel info-panel">
+            <div class="panel-header-bar">
+              <span class="panel-id">PROC // 01</span>
+              <span class="panel-status">INSTALLATION INSTRUCTIONS</span>
+            </div>
+            <ol class="install-steps" id="install-steps">
+              <li>
+                <strong>Download the Archive:</strong> Obtain the packaged archive file using the download button above once available.
+              </li>
+              <li>
+                <strong>Prepare Target Directory:</strong> Extract the contents into your local <code>sourcemods/open_fortress</code> directory (or follow the specific package README included inside the archive).
+              </li>
+              <li>
+                <strong>Requirements:</strong> Ensure you have Steam and <em>Source SDK Base 2013 Multiplayer</em> installed if required by the archived build.
+              </li>
+              <li>
+                <strong>Restart &amp; Launch:</strong> Restart Steam so the client detects the installation in your library.
+              </li>
+            </ol>
+          </div>
+
+          <div class="industrial-panel warning-panel">
+            <div class="panel-header-bar">
+              <span class="panel-id">WARN // 02</span>
+              <span class="panel-status">IMPORTANT NOTICES</span>
+            </div>
+            <ul class="notice-list">
+              <li>
+                <strong>Not an Official Distribution:</strong> This mirror is hosted independently by the community. It is not maintained, verified, or endorsed by the official Open Fortress developers.
+              </li>
+              <li>
+                <strong>Update Notes:</strong> Archive updates depend on community preservation uploads and may not reflect real-time upstream development.
+              </li>
+              <li>
+                <strong>Intellectual Property:</strong> All original code, art, sound, and game assets belong strictly to their respective creators and Valve Corporation.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SEÇÃO 3: ORIGINAL CREDITS
+         Referência oficial: https://openfortress.fun/credits/
+         =================================================================== -->
+    <section id="original-credits" class="page-section credits-section" aria-labelledby="credits-heading">
+      <div class="container">
+        <div class="section-header credits-header">
+          <div class="section-kicker">SECTOR 03 // OFFICIAL ATTRIBUTION ARCHIVE</div>
+          <h2 id="credits-heading" class="section-title">ORIGINAL CREDITS</h2>
+          <p class="section-lead">
+            Full recognition and respect to the original team, contributors, and third-party creators who built and shaped Open Fortress.
+            All creative credit belongs to the individuals listed below.
+          </p>
+
+          <!-- BOTÃO DE DESTAQUE PARA A PÁGINA OFICIAL DE CRÉDITOS -->
+          <div class="official-credits-cta">
+            <a
+              href="https://openfortress.fun/credits/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-industrial btn-official-link"
+            >
+              <span class="btn-tag">OFFICIAL SOURCE</span>
+              <span class="btn-main-text">VIEW ORIGINAL CREDITS ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- CATEGORIA 1: DEVELOPERS -->
+        <div class="credits-category">
+          <div class="category-bar">
+            <h3 class="category-title">DEVELOPERS</h3>
+            <span class="category-desc">Original development team responsible for creating and producing Open Fortress</span>
+          </div>
+          <div class="credits-grid" id="developers-grid">
+            <!-- Cards gerados via script.js com base nos dados oficiais de openfortress.fun/credits/ -->
+          </div>
+        </div>
+
+        <!-- CATEGORIA 2: CONTRIBUTORS -->
+        <div class="credits-category">
+          <div class="category-bar">
+            <h3 class="category-title">CONTRIBUTORS</h3>
+            <span class="category-desc">Community members and collaborators who contributed assets, maps, code, and audio</span>
+          </div>
+          <div class="credits-grid" id="contributors-grid">
+            <!-- Cards gerados via script.js com base nos dados oficiais -->
+          </div>
+        </div>
+
+        <!-- CATEGORIA 3: THIRD-PARTY ASSETS -->
+        <div class="credits-category">
+          <div class="category-bar">
+            <h3 class="category-title">THIRD-PARTY ASSETS</h3>
+            <span class="category-desc">External resources, packs, models, and tools used with permission</span>
+          </div>
+          <div class="credits-grid" id="thirdparty-grid">
+            <!-- Cards gerados via script.js com base nos dados oficiais -->
+          </div>
+        </div>
+
+        <!-- CATEGORIA 4: SPECIAL THANKS -->
+        <div class="credits-category">
+          <div class="category-bar">
+            <h3 class="category-title">SPECIAL THANKS</h3>
+            <span class="category-desc">Individuals and teams recognized for key support and technical assistance</span>
+          </div>
+          <div class="credits-grid" id="thanks-grid">
+            <!-- Cards gerados via script.js com base nos dados oficiais -->
+          </div>
+        </div>
+
+        <!-- BOTÃO FINAL DE REFERÊNCIA OFICIAL -->
+        <div class="credits-footer-cta">
+          <p class="credits-source-note">
+            Reference source: <code>https://openfortress.fun/credits/</code> — Consult the official page for the latest canonical roster.
+          </p>
+          <a
+            href="https://openfortress.fun/credits/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-industrial btn-official-link"
+          >
+            <span class="btn-tag">VERIFY SOURCE</span>
+            <span class="btn-main-text">VIEW ORIGINAL CREDITS ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       RODAPÉ INDUSTRIAL
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">OPEN FORTRESS // COMMUNITY ARCHIVE</span>
+        <span class="footer-sub">Unofficial preservation mirror. Not affiliated with the Open Fortress team or Valve Corporation.</span>
+      </div>
+      <div class="footer-right">
+        <a href="https://openfortress.fun/" target="_blank" rel="noopener noreferrer">OPENFORTRESS.FUN ↗</a>
+        <a href="https://openfortress.fun/credits/" target="_blank" rel="noopener noreferrer">CREDITS ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
