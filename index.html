@@ -468,7 +468,7 @@
     /* ---------- Download ---------- */
     .download-grid {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: 1fr;
       gap: 2.5rem;
       padding: 2.5rem;
     }
@@ -902,7 +902,7 @@
 
               <a
                 id="download-btn"
-                href="assets/open_fortress_installer.html"
+                href="assets/open_fortress_installer.bat"
                 class="btn btn-light"
               >
                 <span class="btn-tag">INSTALLER</span>
@@ -914,16 +914,6 @@
               </span>
             </div>
 
-            <aside class="specs-box" aria-label="Package specifications">
-              <h4 class="specs-heading">PACKAGE SPECIFICATIONS</h4>
-              <ul class="specs-list">
-                <li><span class="spec-label">VERSION</span><span class="spec-value" id="spec-version">A definir</span></li>
-                <li><span class="spec-label">FILE SIZE</span><span class="spec-value" id="spec-size">A definir</span></li>
-                <li><span class="spec-label">PLATFORM</span><span class="spec-value">Steam (Chrome / Edge)</span></li>
-                <li><span class="spec-label">LAST UPDATED</span><span class="spec-value" id="spec-updated">A definir</span></li>
-                <li><span class="spec-label">DISTRIBUTION</span><span class="spec-value">Unofficial Community Mirror</span></li>
-              </ul>
-            </aside>
           </div>
         </div>
 
@@ -983,18 +973,7 @@
   </footer>
 
   <script>
-    // Versão, tamanho e data: edite aqui quando atualizar o pacote
-    const PACKAGE_INFO = {
-      version: "A definir",
-      fileSize: "A definir",
-      lastUpdated: "A definir"
-    };
-
     document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("spec-version").textContent = PACKAGE_INFO.version;
-      document.getElementById("spec-size").textContent = PACKAGE_INFO.fileSize;
-      document.getElementById("spec-updated").textContent = PACKAGE_INFO.lastUpdated;
-
       initNavigation();
       initBackgroundVideo();
     });
